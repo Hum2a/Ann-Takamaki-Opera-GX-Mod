@@ -1,0 +1,144 @@
+/* Ann Takamaki palette — uses Opera GX theme env() with hex fallbacks */
+
+:root {
+  --ann-crimson: #e01e4f;
+  --ann-crimson-deep: #9b0f32;
+  --ann-pink: #ffb7ce;
+  --ann-pink-mist: rgba(255, 183, 206, 0.14);
+  --ann-crimson-mist: rgba(224, 30, 79, 0.09);
+}
+
+@keyframes ann-mist-shift {
+  0% {
+    opacity: 0.55;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04) translate3d(1.5%, -1%, 0);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1.08) translate3d(-1%, 1.2%, 0);
+  }
+}
+
+html {
+  position: relative;
+}
+
+/* Soft crimson / pink atmospheric layer (behind page content) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 15% 20%, var(--ann-crimson-mist), transparent 55%),
+    radial-gradient(70% 55% at 85% 75%, var(--ann-pink-mist), transparent 50%),
+    linear-gradient(
+      118deg,
+      color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 12%, transparent),
+      color-mix(in srgb, env(-opera-gx-background-color, var(--ann-pink)) 18%, transparent)
+    );
+  animation: ann-mist-shift 22s ease-in-out infinite alternate;
+}
+
+/* Links & interactive affordances track the mod accent */
+a:any-link {
+  color: env(-opera-gx-accent-color, var(--ann-crimson));
+}
+
+a:any-link:hover {
+  color: color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 82%, white);
+}
+
+:focus-visible {
+  outline: 2px solid env(-opera-gx-accent-color, var(--ann-crimson));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 38%, transparent);
+  color: inherit;
+}
+
+/* Scrollbars (Chromium) */
+* {
+  scrollbar-color: color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 55%, transparent)
+    color-mix(in srgb, env(-opera-gx-background-color, var(--ann-pink)) 35%, transparent);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: color-mix(in srgb, env(-opera-gx-background-color, var(--ann-pink)) 25%, transparent);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    env(-opera-gx-accent-color, var(--ann-crimson)),
+    color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 55%, var(--ann-pink))
+  );
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: env(-opera-gx-accent-color, var(--ann-crimson));
+}
+
+/* --- Site accents (only where selectors are stable enough) --- */
+
+/* Wikipedia */
+.mw-page-title-main,
+#firstHeading {
+  text-shadow: 0 0 1px color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 35%, transparent);
+}
+
+/* GitHub */
+.Header-link:focus-visible,
+.js-header-wrapper a:focus-visible {
+  outline-color: env(-opera-gx-accent-color, var(--ann-crimson)) !important;
+}
+
+/* Reddit (new + old roots) */
+reddit-header-large,
+shreddit-app,
+#header {
+  --color-primary-background: color-mix(
+    in srgb,
+    env(-opera-gx-accent-color, var(--ann-crimson)) 22%,
+    transparent
+  );
+}
+
+/* YouTube — tint chrome slightly toward theme */
+html[dark] ytd-app,
+ytd-app {
+  --yt-spec-brand-background-solid: color-mix(
+    in srgb,
+    env(-opera-gx-background-color, #121212) 92%,
+    env(-opera-gx-accent-color, var(--ann-crimson)) 8%
+  );
+}
+
+/* Google search box (common Doodle container) */
+.RNNXgb,
+.A8SBwf .RNNXgb {
+  box-shadow: 0 1px 6px
+    color-mix(in srgb, env(-opera-gx-accent-color, var(--ann-crimson)) 22%, transparent) !important;
+}
+
+/* Wikipedia vector 2022 */
+.vector-sticky-header {
+  border-bottom-color: color-mix(
+    in srgb,
+    env(-opera-gx-accent-color, var(--ann-crimson)) 35%,
+    transparent
+  ) !important;
+}

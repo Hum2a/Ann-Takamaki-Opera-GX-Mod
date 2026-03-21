@@ -1,0 +1,64 @@
+{
+  "name": "Ann Takamaki — Shibuya Station",
+  "description": "Persona 5–inspired Opera GX mod with an animated wallpaper (Ann at Shibuya Station).",
+  "developer": {
+    "name": "Humza"
+  },
+  "icons": {
+    "512": "icon_512.png"
+  },
+  "manifest_version": 3,
+  "version": "1.1.0",
+  "mod": {
+    "license": "license.txt",
+    "payload": {
+      "theme": {
+        "dark": {
+          "gx_accent": {
+            "h": 350,
+            "s": 100,
+            "l": 58
+          },
+          "gx_secondary_base": {
+            "h": 338,
+            "s": 44,
+            "l": 12
+          }
+        },
+        "light": {
+          "gx_accent": {
+            "h": 352,
+            "s": 90,
+            "l": 40
+          },
+          "gx_secondary_base": {
+            "h": 333,
+            "s": 58,
+            "l": 88
+          }
+        }
+      },
+      "page_styles": [
+        {
+          "css": ["webmodding/ann-takamaki.css"],
+          "matches": ["https://*/*", "http://*/*"]
+        }
+      ],
+      "wallpaper": {
+        "dark": {
+          "image": "wallpaper/background.mp4",
+          "first_frame": "wallpaper/first_frame.jpg",
+          "text_color": "#FFFFFF",
+          "text_shadow": "#2B0010"
+        },
+        "light": {
+          "image": "wallpaper/background.mp4",
+          "first_frame": "wallpaper/first_frame.jpg",
+          "text_color": "#1A0510",
+          "text_shadow": "#FFB8D8"
+        }
+      }
+    },
+    "schema_version": 1
+  }
+}
