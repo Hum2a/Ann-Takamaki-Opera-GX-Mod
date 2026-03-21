@@ -12,6 +12,7 @@
   "mod": {
     "license": "license.txt",
     "payload": {
+      "background_music": ["music/Persona 5 OST - Crossroads.mp3"],
       "theme": {
         "dark": {
           "gx_accent": {

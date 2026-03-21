@@ -24,3 +24,4 @@ jobs:
           test -f wallpaper/background.mp4
           test -f wallpaper/first_frame.jpg
           test -f webmodding/ann-takamaki.css
+          test -f "music/Persona 5 OST - Crossroads.mp3"
