@@ -1,6 +1,6 @@
-# Ann Takamaki — Shibuya Station (Opera GX mod)
+# Ann Takamaki - Shibuya Station (Opera GX mod)
 
-Persona 5–inspired **Opera GX** mod: animated wallpaper, crimson / light-pink theme, and scoped webmodding for major sites.
+Persona 5-inspired **Opera GX** mod: animated wallpaper, crimson / light-pink theme, and scoped webmodding for major sites.
 
 **Mod version:** see `manifest.json` → `version` (currently **1.2.0**).
 
