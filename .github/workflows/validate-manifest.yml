@@ -1,0 +1,26 @@
+name: Validate manifest
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest.json
+        run: python -m json.tool manifest.json > /dev/null
+
+      - name: Check required mod paths exist
+        run: |
+          set -e
+          test -f manifest.json
+          test -f license.txt
+          test -f icon_512.png
+          test -f wallpaper/background.mp4
+          test -f wallpaper/first_frame.jpg
+          test -f webmodding/ann-takamaki.css
