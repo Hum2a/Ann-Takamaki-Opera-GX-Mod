@@ -25,3 +25,9 @@ jobs:
           test -f wallpaper/first_frame.jpg
           test -f webmodding/ann-takamaki.css
           test -f "music/Persona 5 OST - Crossroads.mp3"
+          test -f sound/click.mp3
+          test -f sound/close_tab.mp3
+          test -f keyboard/backspace.wav
+          test -f keyboard/letter_1.wav
+          test -f shader/matrix.txt
+          test -f shader/wave.txt
